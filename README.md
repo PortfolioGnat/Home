@@ -10,9 +10,9 @@ I will also include a quick list of resources so people can explore the tools I 
 2. [Gini Coefficient Dataset](https://portfoliognat.github.io/Gini/)
 3. [Map Datasets](https://portfoliognat.github.io/Maps/)
 
-## Resources:
+## References:
 
-### Color Sources:
+### Color References:
 - [Color Picker Tool](https://htmlcolorcodes.com/color-picker/)
 - [Color Converter Tool](https://www.w3schools.com/colors/colors_converter.asp)
 - [Color Contrast Checker Tool](https://webaim.org/resources/contrastchecker/)
@@ -27,10 +27,10 @@ When starting or restarting a new RStudio session, it's a good habit to install 
 - library(mosaic)
 - library(ggplot2)
 
-### MPG Dataset Sources:
+### MPG Dataset References:
 - [Fuel Econonmy Gov Website](https://fueleconomy.gov/)
 
-### Gini Dataset Sources:
+### Gini Dataset References:
 - [Gini Coefficient Wikipedia](https://en.wikipedia.org/wiki/Gini_coefficient)
 - [Smoothing in Visualizations](https://en.wikipedia.org/wiki/Smoothing)
 
