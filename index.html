@@ -14,7 +14,11 @@
 
     <title>My Data Visualization Portfolio</title>
 
+    <!-- Main Website Styling -->
     <link rel="stylesheet" href="style.css">
+
+    <!-- Mobile Navigation Styling -->
+    <link rel="stylesheet" href="mobile-nav.css">
 
 </head>
 
@@ -25,10 +29,33 @@
     <canvas id="particle-canvas"></canvas>
 
     <!-- ========================================
+         MOBILE MENU BUTTON
+    ======================================== -->
+
+    <button
+        type="button"
+        class="mobile-menu-toggle"
+        id="mobile-menu-toggle"
+        aria-label="Open navigation menu"
+        aria-controls="sidebar-navigation"
+        aria-expanded="false"
+    >
+        &#9776;
+    </button>
+
+    <!-- MOBILE MENU BACKDROP -->
+
+    <div
+        class="mobile-nav-backdrop"
+        id="mobile-nav-backdrop"
+        aria-hidden="true"
+    ></div>
+
+    <!-- ========================================
          SIDEBAR NAVIGATION
     ======================================== -->
 
-    <nav class="sidebar">
+    <nav class="sidebar" id="sidebar-navigation">
 
         <h2>My Portfolio</h2>
 
@@ -72,9 +99,7 @@
 
         <main>
 
-            <!-- ========================================
-                 WELCOME SECTION
-            ======================================== -->
+            <!-- WELCOME SECTION -->
 
             <section id="welcome">
 
@@ -97,9 +122,7 @@
 
             </section>
 
-            <!-- ========================================
-                 DATASET PROJECTS
-            ======================================== -->
+            <!-- DATASET PROJECTS -->
 
             <section id="projects">
 
@@ -145,9 +168,7 @@
 
             </section>
 
-            <!-- ========================================
-                 REFERENCES INTRODUCTION
-            ======================================== -->
+            <!-- REFERENCES INTRODUCTION -->
 
             <section id="references">
 
@@ -162,9 +183,7 @@
 
             </section>
 
-            <!-- ========================================
-                 COLOR REFERENCES
-            ======================================== -->
+            <!-- COLOR REFERENCES -->
 
             <section id="color-references">
 
@@ -249,9 +268,7 @@
 
             </section>
 
-            <!-- ========================================
-                 MPG REFERENCES
-            ======================================== -->
+            <!-- MPG REFERENCES -->
 
             <section id="mpg-references">
 
@@ -280,9 +297,7 @@
 
             </section>
 
-            <!-- ========================================
-                 GINI REFERENCES
-            ======================================== -->
+            <!-- GINI REFERENCES -->
 
             <section id="gini-references">
 
@@ -322,9 +337,7 @@
 
             </section>
 
-            <!-- ========================================
-                 MAP AND MIGRATION REFERENCES
-            ======================================== -->
+            <!-- MAP AND MIGRATION REFERENCES -->
 
             <section id="map-references">
 
@@ -593,9 +606,7 @@
 
         </main>
 
-        <!-- ========================================
-             FOOTER
-        ======================================== -->
+        <!-- FOOTER -->
 
         <footer>
 
@@ -610,20 +621,17 @@
     </div>
 
     <!-- ========================================
-         ANIMATION SCRIPTS
+         JAVASCRIPT
     ======================================== -->
-
-    <!-- Scroll-Reveal Animation -->
 
     <script src="reveal.js"></script>
 
-    <!-- Active Sidebar Navigation -->
-
     <script src="navigation.js"></script>
 
-    <!-- Particle Background Animation -->
+    <script src="mobile-nav.js"></script>
 
     <script src="particles.js"></script>
 
 </body>
+
 </html>
