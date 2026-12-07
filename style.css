@@ -17,6 +17,7 @@ body {
     padding: 0;
     font-family: Arial, Helvetica, sans-serif;
     color: #E6EDF3;
+    line-height: 1.7;
 
     /* Galaxy background */
     background-image:
@@ -31,7 +32,6 @@ body {
     background-repeat: no-repeat;
     background-attachment: fixed;
     background-color: #050A16;
-    line-height: 1.7;
 }
 
 /* ========================================
@@ -48,13 +48,78 @@ body {
     pointer-events: none;
 }
 
-/* Keep website content above particles */
-header,
-main,
-footer,
-.sidebar {
+/* ========================================
+   SIDEBAR NAVIGATION
+======================================== */
+
+nav.sidebar {
+    position: fixed;
+    top: 0;
+    left: 0;
+
+    width: 250px;
+    height: 100vh;
+
+    padding: 30px 20px;
+    overflow-y: auto;
+
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+
+    background: rgba(5, 12, 25, 0.94);
+
+    backdrop-filter: blur(15px);
+    -webkit-backdrop-filter: blur(15px);
+
+    border-right: 1px solid rgba(86, 180, 233, 0.4);
+
+    z-index: 1000;
+}
+
+nav.sidebar h2 {
+    color: #56B4E9;
+    margin-top: 0;
+    margin-bottom: 25px;
+}
+
+nav.sidebar h3 {
+    color: #CC79A7;
+    margin-top: 25px;
+    margin-bottom: 10px;
+}
+
+nav.sidebar a {
+    display: block;
+    width: 100%;
+
+    padding: 10px 12px;
+    margin: 4px 0;
+
+    color: #E6EDF3;
+    text-decoration: none;
+
+    border-radius: 8px;
+
+    transition: all 0.3s ease;
+}
+
+nav.sidebar a:hover {
+    color: #56B4E9;
+    background: rgba(86, 180, 233, 0.15);
+    transform: translateX(5px);
+}
+
+/* ========================================
+   WEBSITE CONTENT
+======================================== */
+
+.page-content {
     position: relative;
     z-index: 1;
+
+    margin-left: 250px;
+    min-height: 100vh;
 }
 
 /* ========================================
@@ -63,8 +128,11 @@ footer,
 
 header {
     text-align: center;
+
     padding: 65px 20px;
+
     background: rgba(5, 15, 28, 0.88);
+
     border-bottom: 1px solid rgba(86, 180, 233, 0.25);
 }
 
@@ -95,6 +163,7 @@ main {
 
 section {
     background: rgba(10, 25, 42, 0.84);
+
     backdrop-filter: blur(12px);
     -webkit-backdrop-filter: blur(12px);
 
@@ -106,8 +175,9 @@ section {
 
     box-shadow: 0 8px 25px rgba(0, 0, 0, 0.3);
 
-    transition: transform 0.3s ease,
-                border-color 0.3s ease;
+    transition:
+        transform 0.3s ease,
+        border-color 0.3s ease;
 }
 
 section:hover {
@@ -140,58 +210,16 @@ a:hover {
 }
 
 /* ========================================
-   SIDEBAR NAVIGATION
+   LISTS
 ======================================== */
 
-.sidebar {
-    position: fixed;
-    top: 0;
-    left: 0;
-
-    width: 240px;
-    height: 100vh;
-
-    padding: 30px 20px;
-    overflow-y: auto;
-
-    background: rgba(8, 20, 32, 0.94);
-    backdrop-filter: blur(14px);
-
-    border-right: 1px solid rgba(86, 180, 233, 0.35);
-
-    z-index: 1000;
+section ul,
+section ol {
+    padding-left: 25px;
 }
 
-.sidebar h2,
-.sidebar h3 {
-    color: #56B4E9;
-}
-
-.sidebar a {
-    display: block;
-    color: #E6EDF3;
-
-    padding: 10px 12px;
-    margin: 5px 0;
-
-    border-radius: 8px;
-
-    transition: 0.3s ease;
-}
-
-.sidebar a:hover {
-    background: rgba(86, 180, 233, 0.18);
-    color: #56B4E9;
-    transform: translateX(5px);
-}
-
-/* ========================================
-   CONTENT BESIDE SIDEBAR
-======================================== */
-
-.page-content {
-    margin-left: 240px;
-    min-height: 100vh;
+section li {
+    margin-bottom: 8px;
 }
 
 /* ========================================
@@ -199,13 +227,22 @@ a:hover {
 ======================================== */
 
 footer {
+    position: relative;
+    z-index: 1;
+
     text-align: center;
     padding: 25px;
 
     background: rgba(5, 15, 28, 0.92);
+
     border-top: 1px solid rgba(86, 180, 233, 0.25);
 
     color: #B8C7D9;
+}
+
+footer a {
+    display: inline-block;
+    margin-top: 8px;
 }
 
 /* ========================================
@@ -216,6 +253,19 @@ footer {
 
     body {
         background-attachment: scroll;
+    }
+
+    nav.sidebar {
+        position: relative;
+        width: 100%;
+        height: auto;
+
+        border-right: none;
+        border-bottom: 1px solid rgba(86, 180, 233, 0.4);
+    }
+
+    .page-content {
+        margin-left: 0;
     }
 
     header {
@@ -229,19 +279,6 @@ footer {
     main {
         margin: 20px auto;
         padding: 15px;
-    }
-
-    .sidebar {
-        position: relative;
-        width: 100%;
-        height: auto;
-
-        border-right: none;
-        border-bottom: 1px solid rgba(86, 180, 233, 0.35);
-    }
-
-    .page-content {
-        margin-left: 0;
     }
 
     section {
