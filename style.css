@@ -157,3 +157,171 @@ footer {
   }
 
 }
+
+/* =====================================
+   COSMIC BACKGROUND
+===================================== */
+
+body {
+  position: relative;
+  isolation: isolate;
+  background: #07121b;
+  animation: none;
+  color: #ffffff;
+}
+
+/* Fixed image that stays behind the page */
+
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+
+  background-image:
+    linear-gradient(
+      rgba(5, 15, 25, 0.38),
+      rgba(5, 15, 25, 0.62)
+    ),
+    url("space-background.jpg");
+
+  background-size: cover;
+  background-position: center center;
+  background-repeat: no-repeat;
+
+  transform: scale(1.04);
+  animation: cosmicZoom 45s ease-in-out infinite alternate;
+}
+
+/* Slow background movement */
+
+@keyframes cosmicZoom {
+  from {
+    transform: scale(1.04);
+  }
+
+  to {
+    transform: scale(1.16);
+  }
+}
+
+/* =====================================
+   PARTICLE CANVAS
+===================================== */
+
+#particle-canvas {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 0;
+  pointer-events: none;
+}
+
+/* Keep content above the background */
+
+body > :not(#particle-canvas) {
+  position: relative;
+  z-index: 1;
+}
+
+/* =====================================
+   GLASS-STYLE INFORMATION BOXES
+===================================== */
+
+section {
+  background: rgba(10, 27, 39, 0.68);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+
+  border: 1px solid rgba(86, 180, 233, 0.45);
+  border-radius: 16px;
+
+  box-shadow:
+    0 8px 32px rgba(0, 0, 0, 0.35),
+    0 0 18px rgba(86, 180, 233, 0.10);
+
+  transition:
+    transform 0.3s ease,
+    border-color 0.3s ease,
+    box-shadow 0.3s ease;
+}
+
+/* Subtle hover effect */
+
+section:hover {
+  transform: translateY(-5px);
+
+  border-color: rgba(204, 121, 167, 0.75);
+
+  box-shadow:
+    0 12px 35px rgba(0, 0, 0, 0.4),
+    0 0 22px rgba(204, 121, 167, 0.18);
+}
+
+/* =====================================
+   HEADER AND FOOTER
+===================================== */
+
+header,
+footer {
+  background: rgba(5, 15, 25, 0.72);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+
+  border-color: rgba(86, 180, 233, 0.2);
+}
+
+header h1,
+h2 {
+  color: #56B4E9;
+}
+
+header p {
+  color: #E0E8F0;
+}
+
+footer {
+  color: #C4D3E0;
+}
+
+/* =====================================
+   PROJECT LINKS
+===================================== */
+
+a {
+  color: #CC79A7;
+  transition: color 0.25s ease;
+}
+
+a:hover {
+  color: #56B4E9;
+}
+
+/* =====================================
+   ACCESSIBILITY
+===================================== */
+
+@media (prefers-reduced-motion: reduce) {
+  body::before {
+    animation: none;
+    transform: none;
+  }
+
+  section {
+    transition: none;
+  }
+
+  section:hover {
+    transform: none;
+  }
+}
+
+/* Mobile background positioning */
+
+@media (max-width: 600px) {
+  body::before {
+    background-position: center center;
+  }
+}
