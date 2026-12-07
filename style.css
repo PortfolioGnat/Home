@@ -20,8 +20,8 @@ body {
 
     background:
         linear-gradient(
-            rgba(5, 10, 22, 0.42),
-            rgba(5, 10, 22, 0.55)
+            rgba(5, 10, 22, 0.25),
+            rgba(5, 10, 22, 0.35)
         ),
         url("space-background.jpg");
 
@@ -64,12 +64,14 @@ nav.sidebar {
     flex-direction: column;
     align-items: stretch;
 
-    background: rgba(5, 12, 25, 0.94);
+    background: rgba(5, 12, 25, 0.55);
 
-    backdrop-filter: blur(15px);
-    -webkit-backdrop-filter: blur(15px);
+    backdrop-filter: blur(20px) saturate(140%);
+    -webkit-backdrop-filter: blur(20px) saturate(140%);
 
-    border-right: 1px solid rgba(86, 180, 233, 0.4);
+    border-right: 1px solid rgba(86, 180, 233, 0.35);
+
+    box-shadow: 5px 0 25px rgba(0, 0, 0, 0.2);
 
     z-index: 1000;
 }
@@ -97,7 +99,7 @@ nav.sidebar a {
 
 nav.sidebar a:hover {
     color: #56B4E9;
-    background: rgba(86, 180, 233, 0.15);
+    background: rgba(86, 180, 233, 0.16);
     transform: translateX(5px);
 }
 
@@ -121,9 +123,14 @@ header {
     text-align: center;
     padding: 65px 20px;
 
-    background: rgba(5, 15, 28, 0.88);
+    background: rgba(5, 15, 28, 0.48);
 
-    border-bottom: 1px solid rgba(86, 180, 233, 0.25);
+    backdrop-filter: blur(18px) saturate(140%);
+    -webkit-backdrop-filter: blur(18px) saturate(140%);
+
+    border-bottom: 1px solid rgba(86, 180, 233, 0.3);
+
+    box-shadow: 0 8px 25px rgba(0, 0, 0, 0.15);
 }
 
 header h1 {
@@ -142,37 +149,46 @@ header p {
 ======================================== */
 
 main {
+    position: relative;
+    z-index: 1;
+
     max-width: 1100px;
     margin: 40px auto;
     padding: 20px;
 }
 
 /* ========================================
-   INFORMATION CARDS
+   FROSTED GLASS INFORMATION CARDS
 ======================================== */
 
 section {
-    background: rgba(10, 25, 42, 0.88);
+    background: rgba(10, 25, 42, 0.48);
 
-    backdrop-filter: blur(12px);
-    -webkit-backdrop-filter: blur(12px);
+    backdrop-filter: blur(18px) saturate(145%);
+    -webkit-backdrop-filter: blur(18px) saturate(145%);
 
-    border: 1px solid rgba(86, 180, 233, 0.4);
-    border-radius: 14px;
+    border: 1px solid rgba(86, 180, 233, 0.32);
+    border-radius: 16px;
 
     padding: 28px;
     margin-bottom: 25px;
 
-    box-shadow: 0 8px 25px rgba(0, 0, 0, 0.3);
+    box-shadow:
+        0 8px 32px rgba(0, 0, 0, 0.25),
+        inset 0 1px 0 rgba(255, 255, 255, 0.06);
 
     transition:
         transform 0.3s ease,
-        border-color 0.3s ease;
+        border-color 0.3s ease,
+        background 0.3s ease;
 }
 
 section:hover {
     transform: translateY(-3px);
-    border-color: #56B4E9;
+
+    background: rgba(10, 25, 42, 0.58);
+
+    border-color: rgba(86, 180, 233, 0.65);
 }
 
 section h2 {
@@ -223,9 +239,12 @@ footer {
     text-align: center;
     padding: 25px;
 
-    background: rgba(5, 15, 28, 0.92);
+    background: rgba(5, 15, 28, 0.48);
 
-    border-top: 1px solid rgba(86, 180, 233, 0.25);
+    backdrop-filter: blur(18px) saturate(140%);
+    -webkit-backdrop-filter: blur(18px) saturate(140%);
+
+    border-top: 1px solid rgba(86, 180, 233, 0.3);
 
     color: #B8C7D9;
 }
@@ -268,5 +287,25 @@ footer {
 
     section {
         padding: 20px;
+
+        backdrop-filter: blur(14px);
+        -webkit-backdrop-filter: blur(14px);
+    }
+}
+
+/* ========================================
+   REDUCED MOTION ACCESSIBILITY
+======================================== */
+
+@media (prefers-reduced-motion: reduce) {
+    html {
+        scroll-behavior: auto;
+    }
+
+    *,
+    *::before,
+    *::after {
+        transition-duration: 0.01ms !important;
+        animation-duration: 0.01ms !important;
     }
 }
