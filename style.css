@@ -325,3 +325,82 @@ a:hover {
     background-position: center center;
   }
 }
+
+/* ==========================
+   FIXED SIDEBAR NAVIGATION
+========================== */
+
+.sidebar {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 240px;
+    height: 100vh;
+    padding: 30px 20px;
+    box-sizing: border-box;
+    overflow-y: auto;
+    z-index: 1000;
+
+    background: rgba(8, 20, 32, 0.94);
+    backdrop-filter: blur(14px);
+    border-right: 1px solid rgba(86, 180, 233, 0.35);
+}
+
+.sidebar h2 {
+    color: #56B4E9;
+    margin-bottom: 30px;
+}
+
+.sidebar h3 {
+    color: #56B4E9;
+    margin-top: 30px;
+    margin-bottom: 12px;
+}
+
+.sidebar a {
+    display: block;
+    color: #E6EDF3;
+    text-decoration: none;
+    padding: 11px 12px;
+    margin: 5px 0;
+    border-radius: 8px;
+    transition: 0.3s ease;
+}
+
+.sidebar a:hover {
+    background: rgba(86, 180, 233, 0.18);
+    color: #56B4E9;
+    transform: translateX(5px);
+}
+
+/* ==========================
+   MAIN CONTENT POSITION
+========================== */
+
+.page-content {
+    margin-left: 240px;
+    min-height: 100vh;
+}
+
+html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 25px;
+}
+
+/* ==========================
+   MOBILE RESPONSIVENESS
+========================== */
+
+@media (max-width: 768px) {
+    .sidebar {
+        position: relative;
+        width: 100%;
+        height: auto;
+        border-right: none;
+        border-bottom: 1px solid rgba(86, 180, 233, 0.35);
+    }
+
+    .page-content {
+        margin-left: 0;
+    }
+}
