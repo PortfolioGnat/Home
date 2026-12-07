@@ -8,7 +8,7 @@
 
 html {
     scroll-behavior: smooth;
-    scroll-padding-top: 200px;
+    scroll-padding-top: 30px;
 }
 
 body {
@@ -154,25 +154,21 @@ nav.sidebar a.active:hover {
 }
 
 /* ========================================
-   STICKY HEADER
+   HEADER
 ======================================== */
 
 header {
-    position: sticky;
-    top: 0;
-    z-index: 900;
-
     text-align: center;
-    padding: 45px 20px;
+    padding: 65px 20px;
 
-    background: rgba(5, 15, 28, 0.82);
+    background: rgba(5, 15, 28, 0.48);
 
-    backdrop-filter: blur(22px) saturate(150%);
-    -webkit-backdrop-filter: blur(22px) saturate(150%);
+    backdrop-filter: blur(18px) saturate(140%);
+    -webkit-backdrop-filter: blur(18px) saturate(140%);
 
-    border-bottom: 1px solid rgba(86, 180, 233, 0.4);
+    border-bottom: 1px solid rgba(86, 180, 233, 0.3);
 
-    box-shadow: 0 8px 25px rgba(0, 0, 0, 0.25);
+    box-shadow: 0 8px 25px rgba(0, 0, 0, 0.15);
 }
 
 header h1 {
@@ -394,6 +390,8 @@ html.reveal-ready main section.is-visible {
     transform: translateY(0);
 }
 
+/* Preserve the hover lift after a section is revealed */
+
 html.reveal-ready main section.is-visible:hover {
     transform: translateY(-5px);
 }
@@ -453,10 +451,6 @@ footer {
 
 @media (max-width: 768px) {
 
-    html {
-        scroll-padding-top: 160px;
-    }
-
     body {
         background-attachment: scroll;
     }
@@ -475,7 +469,7 @@ footer {
     }
 
     header {
-        padding: 30px 15px;
+        padding: 40px 15px;
     }
 
     header h1 {
