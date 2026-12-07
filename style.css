@@ -38,6 +38,7 @@ body {
    ANIMATED PARTICLE BACKGROUND
 ======================================== */
 
+#particle-canvas,
 #particles-js {
     position: fixed;
     inset: 0;
