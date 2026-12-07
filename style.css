@@ -1,369 +1,180 @@
-/* =================================
-   GENERAL WEBSITE STYLING
-================================= */
+
+/* ========================================
+   GLOBAL STYLING
+======================================== */
 
 * {
-  box-sizing: border-box;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 30px;
 }
 
 body {
-  margin: 0;
-  min-height: 100vh;
-  font-family: Arial, sans-serif;
-  color: #FFFFFF;
+    margin: 0;
+    padding: 0;
+    font-family: Arial, Helvetica, sans-serif;
+    color: #E6EDF3;
 
-  background: linear-gradient(
-    -45deg,
-    #101820,
-    #263746,
-    #17263A,
-    #30213F,
-    #101820
-  );
+    /* Galaxy background */
+    background-image:
+        linear-gradient(
+            rgba(5, 10, 22, 0.38),
+            rgba(5, 10, 22, 0.48)
+        ),
+        url("space-background.jpg");
 
-  background-size: 400% 400%;
-  animation: movingBackground 18s ease infinite;
+    background-size: cover;
+    background-position: center center;
+    background-repeat: no-repeat;
+    background-attachment: fixed;
+    background-color: #050A16;
+    line-height: 1.7;
 }
 
+/* ========================================
+   ANIMATED PARTICLE BACKGROUND
+======================================== */
 
-/* =================================
-   ANIMATED BACKGROUND
-================================= */
-
-@keyframes movingBackground {
-  0% {
-    background-position: 0% 50%;
-  }
-
-  50% {
-    background-position: 100% 50%;
-  }
-
-  100% {
-    background-position: 0% 50%;
-  }
+#particles-js {
+    position: fixed;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    z-index: 0;
+    pointer-events: none;
 }
 
+/* Keep website content above particles */
+header,
+main,
+footer,
+.sidebar {
+    position: relative;
+    z-index: 1;
+}
 
-/* =================================
+/* ========================================
    HEADER
-================================= */
+======================================== */
 
 header {
-  text-align: center;
-  padding: 70px 20px;
-  background: rgba(16, 24, 32, 0.55);
+    text-align: center;
+    padding: 65px 20px;
+    background: rgba(5, 15, 28, 0.88);
+    border-bottom: 1px solid rgba(86, 180, 233, 0.25);
 }
 
 header h1 {
-  color: #56B4E9;
-  font-size: 42px;
+    color: #56B4E9;
+    font-size: 2.4rem;
+    margin-bottom: 10px;
 }
 
 header p {
-  color: #D5DCE5;
-  font-size: 18px;
+    color: #DCE6F0;
+    font-size: 1rem;
 }
 
-
-/* =================================
+/* ========================================
    MAIN CONTENT
-================================= */
+======================================== */
 
 main {
-  max-width: 1100px;
-  margin: 40px auto;
-  padding: 20px;
-}
-
-section {
-  background: rgba(16, 24, 32, 0.82);
-  padding: 30px;
-  margin-bottom: 30px;
-
-  border: 1px solid rgba(86, 180, 233, 0.35);
-  border-radius: 12px;
-
-  box-shadow: 0 8px 25px rgba(0, 0, 0, 0.25);
-}
-
-h2 {
-  color: #56B4E9;
-}
-
-p {
-  line-height: 1.7;
-}
-
-
-/* =================================
-   LINKS
-================================= */
-
-a {
-  color: #CC79A7;
-  text-decoration: none;
-  transition: color 0.3s ease;
-}
-
-a:hover {
-  color: #E69F00;
-  text-decoration: underline;
-}
-
-
-/* =================================
-   FOOTER
-================================= */
-
-footer {
-  text-align: center;
-  padding: 25px;
-
-  background: rgba(16, 24, 32, 0.8);
-  color: #AAB7C4;
-}
-
-
-/* =================================
-   MOBILE DISPLAY
-================================= */
-
-@media (max-width: 600px) {
-
-  header h1 {
-    font-size: 30px;
-  }
-
-  main {
-    padding: 12px;
-  }
-
-  section {
+    max-width: 1100px;
+    margin: 40px auto;
     padding: 20px;
-  }
-
 }
 
-
-/* =================================
-   REDUCED MOTION ACCESSIBILITY
-================================= */
-
-@media (prefers-reduced-motion: reduce) {
-
-  body {
-    animation: none;
-  }
-
-}
-
-/* =====================================
-   COSMIC BACKGROUND
-===================================== */
-
-body {
-  position: relative;
-  isolation: isolate;
-  background: #07121b;
-  animation: none;
-  color: #ffffff;
-}
-
-/* Fixed image that stays behind the page */
-
-body::before {
-  content: "";
-  position: fixed;
-  inset: 0;
-  z-index: -1;
-  pointer-events: none;
-
-  background-image:
-    linear-gradient(
-      rgba(5, 15, 25, 0.38),
-      rgba(5, 15, 25, 0.62)
-    ),
-    url("space-background.jpg");
-
-  background-size: cover;
-  background-position: center center;
-  background-repeat: no-repeat;
-
-  transform: scale(1.04);
-  animation: cosmicZoom 45s ease-in-out infinite alternate;
-}
-
-/* Slow background movement */
-
-@keyframes cosmicZoom {
-  from {
-    transform: scale(1.04);
-  }
-
-  to {
-    transform: scale(1.16);
-  }
-}
-
-/* =====================================
-   PARTICLE CANVAS
-===================================== */
-
-#particle-canvas {
-  position: fixed;
-  inset: 0;
-  width: 100%;
-  height: 100%;
-  z-index: 0;
-  pointer-events: none;
-}
-
-/* Keep content above the background */
-
-body > :not(#particle-canvas) {
-  position: relative;
-  z-index: 1;
-}
-
-/* =====================================
-   GLASS-STYLE INFORMATION BOXES
-===================================== */
+/* ========================================
+   INFORMATION CARDS
+======================================== */
 
 section {
-  background: rgba(10, 27, 39, 0.68);
-  backdrop-filter: blur(12px);
-  -webkit-backdrop-filter: blur(12px);
+    background: rgba(10, 25, 42, 0.84);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
 
-  border: 1px solid rgba(86, 180, 233, 0.45);
-  border-radius: 16px;
+    border: 1px solid rgba(86, 180, 233, 0.4);
+    border-radius: 14px;
 
-  box-shadow:
-    0 8px 32px rgba(0, 0, 0, 0.35),
-    0 0 18px rgba(86, 180, 233, 0.10);
+    padding: 28px;
+    margin-bottom: 25px;
 
-  transition:
-    transform 0.3s ease,
-    border-color 0.3s ease,
-    box-shadow 0.3s ease;
+    box-shadow: 0 8px 25px rgba(0, 0, 0, 0.3);
+
+    transition: transform 0.3s ease,
+                border-color 0.3s ease;
 }
-
-/* Subtle hover effect */
 
 section:hover {
-  transform: translateY(-5px);
-
-  border-color: rgba(204, 121, 167, 0.75);
-
-  box-shadow:
-    0 12px 35px rgba(0, 0, 0, 0.4),
-    0 0 22px rgba(204, 121, 167, 0.18);
+    transform: translateY(-3px);
+    border-color: #56B4E9;
 }
 
-/* =====================================
-   HEADER AND FOOTER
-===================================== */
-
-header,
-footer {
-  background: rgba(5, 15, 25, 0.72);
-  backdrop-filter: blur(12px);
-  -webkit-backdrop-filter: blur(12px);
-
-  border-color: rgba(86, 180, 233, 0.2);
+section h2 {
+    color: #56B4E9;
+    margin-top: 0;
 }
 
-header h1,
-h2 {
-  color: #56B4E9;
+section h3 {
+    color: #CC79A7;
 }
 
-header p {
-  color: #E0E8F0;
-}
-
-footer {
-  color: #C4D3E0;
-}
-
-/* =====================================
-   PROJECT LINKS
-===================================== */
+/* ========================================
+   LINKS
+======================================== */
 
 a {
-  color: #CC79A7;
-  transition: color 0.25s ease;
+    color: #CC79A7;
+    text-decoration: none;
+    transition: color 0.3s ease;
 }
 
 a:hover {
-  color: #56B4E9;
+    color: #56B4E9;
+    text-decoration: underline;
 }
 
-/* =====================================
-   ACCESSIBILITY
-===================================== */
-
-@media (prefers-reduced-motion: reduce) {
-  body::before {
-    animation: none;
-    transform: none;
-  }
-
-  section {
-    transition: none;
-  }
-
-  section:hover {
-    transform: none;
-  }
-}
-
-/* Mobile background positioning */
-
-@media (max-width: 600px) {
-  body::before {
-    background-position: center center;
-  }
-}
-
-/* ==========================
-   FIXED SIDEBAR NAVIGATION
-========================== */
+/* ========================================
+   SIDEBAR NAVIGATION
+======================================== */
 
 .sidebar {
     position: fixed;
     top: 0;
     left: 0;
+
     width: 240px;
     height: 100vh;
+
     padding: 30px 20px;
-    box-sizing: border-box;
     overflow-y: auto;
-    z-index: 1000;
 
     background: rgba(8, 20, 32, 0.94);
     backdrop-filter: blur(14px);
+
     border-right: 1px solid rgba(86, 180, 233, 0.35);
+
+    z-index: 1000;
 }
 
-.sidebar h2 {
-    color: #56B4E9;
-    margin-bottom: 30px;
-}
-
+.sidebar h2,
 .sidebar h3 {
     color: #56B4E9;
-    margin-top: 30px;
-    margin-bottom: 12px;
 }
 
 .sidebar a {
     display: block;
     color: #E6EDF3;
-    text-decoration: none;
-    padding: 11px 12px;
+
+    padding: 10px 12px;
     margin: 5px 0;
+
     border-radius: 8px;
+
     transition: 0.3s ease;
 }
 
@@ -373,34 +184,66 @@ a:hover {
     transform: translateX(5px);
 }
 
-/* ==========================
-   MAIN CONTENT POSITION
-========================== */
+/* ========================================
+   CONTENT BESIDE SIDEBAR
+======================================== */
 
 .page-content {
     margin-left: 240px;
     min-height: 100vh;
 }
 
-html {
-    scroll-behavior: smooth;
-    scroll-padding-top: 25px;
+/* ========================================
+   FOOTER
+======================================== */
+
+footer {
+    text-align: center;
+    padding: 25px;
+
+    background: rgba(5, 15, 28, 0.92);
+    border-top: 1px solid rgba(86, 180, 233, 0.25);
+
+    color: #B8C7D9;
 }
 
-/* ==========================
+/* ========================================
    MOBILE RESPONSIVENESS
-========================== */
+======================================== */
 
 @media (max-width: 768px) {
+
+    body {
+        background-attachment: scroll;
+    }
+
+    header {
+        padding: 40px 15px;
+    }
+
+    header h1 {
+        font-size: 1.8rem;
+    }
+
+    main {
+        margin: 20px auto;
+        padding: 15px;
+    }
+
     .sidebar {
         position: relative;
         width: 100%;
         height: auto;
+
         border-right: none;
         border-bottom: 1px solid rgba(86, 180, 233, 0.35);
     }
 
     .page-content {
         margin-left: 0;
+    }
+
+    section {
+        padding: 20px;
     }
 }
