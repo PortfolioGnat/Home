@@ -87,6 +87,7 @@ nav.sidebar h3 {
 }
 
 nav.sidebar a {
+    position: relative;
     display: block;
     width: 100%;
 
@@ -97,14 +98,47 @@ nav.sidebar a {
     text-decoration: none;
 
     border-radius: 8px;
+    border-left: 3px solid transparent;
 
-    transition: all 0.3s ease;
+    transition:
+        color 0.3s ease,
+        background 0.3s ease,
+        border-color 0.3s ease,
+        box-shadow 0.3s ease,
+        transform 0.3s ease;
 }
 
 nav.sidebar a:hover {
     color: #56B4E9;
     background: rgba(86, 180, 233, 0.16);
     transform: translateX(5px);
+}
+
+/* ========================================
+   ACTIVE SIDEBAR NAVIGATION
+======================================== */
+
+nav.sidebar a.active {
+    color: #56B4E9;
+
+    background: linear-gradient(
+        90deg,
+        rgba(86, 180, 233, 0.20),
+        rgba(158, 119, 220, 0.10)
+    );
+
+    border-left-color: #A78BFA;
+
+    box-shadow:
+        inset 4px 0 12px rgba(86, 180, 233, 0.08),
+        0 0 12px rgba(86, 180, 233, 0.12);
+
+    text-shadow: 0 0 8px rgba(86, 180, 233, 0.35);
+}
+
+nav.sidebar a.active:hover {
+    transform: translateX(3px);
+    background: rgba(86, 180, 233, 0.22);
 }
 
 /* ========================================
@@ -168,7 +202,7 @@ header p {
 }
 
 /* ========================================
-   ANIMATED GRADIENT HEADINGS
+   ANIMATED GRADIENT
 ======================================== */
 
 @keyframes gradientFlow {
@@ -275,6 +309,70 @@ section h2 {
 }
 
 /* ========================================
+   TWINKLING STAR DECORATIONS
+======================================== */
+
+header h1::after,
+section h2::after {
+    display: inline-block;
+    margin-left: 6px;
+
+    background: linear-gradient(
+        135deg,
+        #56B4E9,
+        #CC79A7,
+        #A78BFA
+    );
+
+    background-clip: text;
+    -webkit-background-clip: text;
+
+    color: transparent;
+    -webkit-text-fill-color: transparent;
+
+    animation: starTwinkle 3s ease-in-out infinite;
+}
+
+header h1::after {
+    content: " ✦";
+}
+
+section h2::after {
+    content: " ✧";
+}
+
+section:nth-of-type(even) h2::after {
+    animation-delay: 0.8s;
+}
+
+section:nth-of-type(odd) h2::after {
+    animation-delay: 1.5s;
+}
+
+/* ========================================
+   STAR TWINKLE ANIMATION
+======================================== */
+
+@keyframes starTwinkle {
+    0%, 100% {
+        opacity: 0.45;
+        transform: scale(0.85) rotate(0deg);
+
+        filter:
+            drop-shadow(0 0 2px rgba(86, 180, 233, 0.3));
+    }
+
+    50% {
+        opacity: 1;
+        transform: scale(1.2) rotate(15deg);
+
+        filter:
+            drop-shadow(0 0 5px rgba(86, 180, 233, 0.8))
+            drop-shadow(0 0 10px rgba(204, 121, 167, 0.5));
+    }
+}
+
+/* ========================================
    SCROLL-REVEAL ANIMATION
 ======================================== */
 
@@ -290,6 +388,12 @@ html.reveal-ready main section {
 html.reveal-ready main section.is-visible {
     opacity: 1;
     transform: translateY(0);
+}
+
+/* Preserve the hover lift after a section is revealed */
+
+html.reveal-ready main section.is-visible:hover {
+    transform: translateY(-5px);
 }
 
 /* ========================================
@@ -384,7 +488,8 @@ footer {
         -webkit-backdrop-filter: blur(14px);
     }
 
-    section:hover {
+    section:hover,
+    html.reveal-ready main section.is-visible:hover {
         transform: none;
     }
 }
@@ -410,5 +515,11 @@ footer {
     html.reveal-ready main section {
         opacity: 1;
         transform: none;
+    }
+
+    header h1::after,
+    section h2::after {
+        animation: none;
+        opacity: 1;
     }
 }
