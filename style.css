@@ -212,6 +212,28 @@ section h3 {
 }
 
 /* ========================================
+   SCROLL-REVEAL ANIMATION
+======================================== */
+
+/* Only hide sections when JavaScript is available */
+
+html.reveal-ready main section {
+    opacity: 0;
+    transform: translateY(30px);
+
+    transition:
+        opacity 0.8s ease,
+        transform 0.8s ease;
+}
+
+/* Reveal sections when they enter the viewport */
+
+html.reveal-ready main section.is-visible {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+/* ========================================
    LINKS
 ======================================== */
 
@@ -322,5 +344,10 @@ footer {
     *::after {
         transition-duration: 0.01ms !important;
         animation-duration: 0.01ms !important;
+    }
+
+    html.reveal-ready main section {
+        opacity: 1;
+        transform: none;
     }
 }
