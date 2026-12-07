@@ -180,15 +180,26 @@ section {
     transition:
         transform 0.3s ease,
         border-color 0.3s ease,
-        background 0.3s ease;
+        background 0.3s ease,
+        box-shadow 0.3s ease;
 }
 
+/* ========================================
+   GLOWING CARD HOVER ANIMATION
+======================================== */
+
 section:hover {
-    transform: translateY(-3px);
+    transform: translateY(-5px);
 
-    background: rgba(10, 25, 42, 0.58);
+    background: rgba(15, 30, 55, 0.62);
 
-    border-color: rgba(86, 180, 233, 0.65);
+    border-color: rgba(86, 180, 233, 0.85);
+
+    box-shadow:
+        0 0 12px rgba(86, 180, 233, 0.25),
+        0 0 25px rgba(158, 119, 220, 0.20),
+        0 12px 35px rgba(0, 0, 0, 0.35),
+        inset 0 1px 0 rgba(255, 255, 255, 0.10);
 }
 
 section h2 {
@@ -290,6 +301,10 @@ footer {
 
         backdrop-filter: blur(14px);
         -webkit-backdrop-filter: blur(14px);
+    }
+
+    section:hover {
+        transform: none;
     }
 }
 
