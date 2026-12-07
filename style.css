@@ -1,0 +1,159 @@
+/* =================================
+   GENERAL WEBSITE STYLING
+================================= */
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  font-family: Arial, sans-serif;
+  color: #FFFFFF;
+
+  background: linear-gradient(
+    -45deg,
+    #101820,
+    #263746,
+    #17263A,
+    #30213F,
+    #101820
+  );
+
+  background-size: 400% 400%;
+  animation: movingBackground 18s ease infinite;
+}
+
+
+/* =================================
+   ANIMATED BACKGROUND
+================================= */
+
+@keyframes movingBackground {
+  0% {
+    background-position: 0% 50%;
+  }
+
+  50% {
+    background-position: 100% 50%;
+  }
+
+  100% {
+    background-position: 0% 50%;
+  }
+}
+
+
+/* =================================
+   HEADER
+================================= */
+
+header {
+  text-align: center;
+  padding: 70px 20px;
+  background: rgba(16, 24, 32, 0.55);
+}
+
+header h1 {
+  color: #56B4E9;
+  font-size: 42px;
+}
+
+header p {
+  color: #D5DCE5;
+  font-size: 18px;
+}
+
+
+/* =================================
+   MAIN CONTENT
+================================= */
+
+main {
+  max-width: 1100px;
+  margin: 40px auto;
+  padding: 20px;
+}
+
+section {
+  background: rgba(16, 24, 32, 0.82);
+  padding: 30px;
+  margin-bottom: 30px;
+
+  border: 1px solid rgba(86, 180, 233, 0.35);
+  border-radius: 12px;
+
+  box-shadow: 0 8px 25px rgba(0, 0, 0, 0.25);
+}
+
+h2 {
+  color: #56B4E9;
+}
+
+p {
+  line-height: 1.7;
+}
+
+
+/* =================================
+   LINKS
+================================= */
+
+a {
+  color: #CC79A7;
+  text-decoration: none;
+  transition: color 0.3s ease;
+}
+
+a:hover {
+  color: #E69F00;
+  text-decoration: underline;
+}
+
+
+/* =================================
+   FOOTER
+================================= */
+
+footer {
+  text-align: center;
+  padding: 25px;
+
+  background: rgba(16, 24, 32, 0.8);
+  color: #AAB7C4;
+}
+
+
+/* =================================
+   MOBILE DISPLAY
+================================= */
+
+@media (max-width: 600px) {
+
+  header h1 {
+    font-size: 30px;
+  }
+
+  main {
+    padding: 12px;
+  }
+
+  section {
+    padding: 20px;
+  }
+
+}
+
+
+/* =================================
+   REDUCED MOTION ACCESSIBILITY
+================================= */
+
+@media (prefers-reduced-motion: reduce) {
+
+  body {
+    animation: none;
+  }
+
+}
