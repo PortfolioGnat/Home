@@ -82,6 +82,10 @@ nav.sidebar h2 {
     margin-bottom: 25px;
 }
 
+nav.sidebar h3 {
+    color: #CC79A7;
+}
+
 nav.sidebar a {
     display: block;
     width: 100%;
@@ -134,14 +138,51 @@ header {
 }
 
 header h1 {
-    color: #56B4E9;
     font-size: 2.4rem;
     margin-bottom: 10px;
+
+    background: linear-gradient(
+        90deg,
+        #56B4E9,
+        #A78BFA,
+        #CC79A7,
+        #56B4E9
+    );
+
+    background-size: 300% 300%;
+
+    background-clip: text;
+    -webkit-background-clip: text;
+
+    color: transparent;
+    -webkit-text-fill-color: transparent;
+
+    animation: gradientFlow 8s ease infinite;
+
+    filter: drop-shadow(0 0 10px rgba(86, 180, 233, 0.25));
 }
 
 header p {
     color: #DCE6F0;
     font-size: 1rem;
+}
+
+/* ========================================
+   ANIMATED GRADIENT HEADINGS
+======================================== */
+
+@keyframes gradientFlow {
+    0% {
+        background-position: 0% 50%;
+    }
+
+    50% {
+        background-position: 100% 50%;
+    }
+
+    100% {
+        background-position: 0% 50%;
+    }
 }
 
 /* ========================================
@@ -202,20 +243,40 @@ section:hover {
         inset 0 1px 0 rgba(255, 255, 255, 0.10);
 }
 
-section h2 {
-    color: #56B4E9;
-    margin-top: 0;
+/* ========================================
+   ANIMATED SECTION HEADINGS
+======================================== */
+
+section h2,
+section h3 {
+    background: linear-gradient(
+        90deg,
+        #56B4E9,
+        #A78BFA,
+        #CC79A7,
+        #56B4E9
+    );
+
+    background-size: 300% 300%;
+
+    background-clip: text;
+    -webkit-background-clip: text;
+
+    color: transparent;
+    -webkit-text-fill-color: transparent;
+
+    animation: gradientFlow 10s ease infinite;
+
+    filter: drop-shadow(0 0 5px rgba(86, 180, 233, 0.15));
 }
 
-section h3 {
-    color: #CC79A7;
+section h2 {
+    margin-top: 0;
 }
 
 /* ========================================
    SCROLL-REVEAL ANIMATION
 ======================================== */
-
-/* Only hide sections when JavaScript is available */
 
 html.reveal-ready main section {
     opacity: 0;
@@ -225,8 +286,6 @@ html.reveal-ready main section {
         opacity 0.8s ease,
         transform 0.8s ease;
 }
-
-/* Reveal sections when they enter the viewport */
 
 html.reveal-ready main section.is-visible {
     opacity: 1;
@@ -335,6 +394,7 @@ footer {
 ======================================== */
 
 @media (prefers-reduced-motion: reduce) {
+
     html {
         scroll-behavior: auto;
     }
@@ -344,6 +404,7 @@ footer {
     *::after {
         transition-duration: 0.01ms !important;
         animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
     }
 
     html.reveal-ready main section {
