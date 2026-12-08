@@ -1,33 +1,52 @@
-// ========================================
-// SCROLL-REVEAL ANIMATION
-// ========================================
+document.addEventListener("DOMContentLoaded", () => {
 
-const sections = document.querySelectorAll("main section");
+    const sections = document.querySelectorAll("main section");
 
-const prefersReducedMotion = window.matchMedia(
-    "(prefers-reduced-motion: reduce)"
-).matches;
+    const prefersReducedMotion = window.matchMedia(
+        "(prefers-reduced-motion: reduce)"
+    ).matches;
 
-// If reduced motion is enabled, show everything immediately
-if (prefersReducedMotion) {
-    sections.forEach(section => {
-        section.classList.add("is-visible");
-    });
-} else if ("IntersectionObserver" in window) {
+    // Show everything immediately if reduced motion is enabled
+    if (prefersReducedMotion) {
+        sections.forEach(section => {
+            section.classList.add("is-visible");
+        });
 
-    // Enable the reveal styling
+        return;
+    }
+
+    // Enable the existing CSS reveal animation
     document.documentElement.classList.add("reveal-ready");
 
+    // Browser fallback
+    if (!("IntersectionObserver" in window)) {
+        sections.forEach(section => {
+            section.classList.add("is-visible");
+        });
+
+        return;
+    }
+
+    // Observe sections as they enter and leave the screen
     const observer = new IntersectionObserver(
-        (entries, observer) => {
+        (entries) => {
+
             entries.forEach(entry => {
+
                 if (entry.isIntersecting) {
+
+                    // Fade in when scrolling into view
                     entry.target.classList.add("is-visible");
 
-                    // Stop observing after the section appears
-                    observer.unobserve(entry.target);
+                } else {
+
+                    // Fade out when scrolling away
+                    entry.target.classList.remove("is-visible");
+
                 }
+
             });
+
         },
         {
             threshold: 0.12,
@@ -35,14 +54,9 @@ if (prefersReducedMotion) {
         }
     );
 
-    // Observe each content section
+    // Observe every section
     sections.forEach(section => {
         observer.observe(section);
     });
 
-} else {
-    // Fallback for browsers without IntersectionObserver
-    sections.forEach(section => {
-        section.classList.add("is-visible");
-    });
-}
+});
